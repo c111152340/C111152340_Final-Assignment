@@ -6,6 +6,11 @@
 #include <curses.h>
 #include <stdlib.h>
 #include <time.h>
+#include <math.h>
+
+// color pairs
+#define VISIBLE_COLOR 1
+#define SEEN_COLOR 2
 
 typedef struct
 {
@@ -16,7 +21,11 @@ typedef struct
 typedef struct
 {
   char ch;
+  chtype color;
   bool walkable;
+  bool transparent;
+  bool visible;
+  bool seen;
 } Tile;
 
 typedef struct
@@ -31,6 +40,7 @@ typedef struct
 {
   Position pos;
   char ch;
+  chtype color;
 } Entity;
 
 //draw.c functions
@@ -39,7 +49,7 @@ void drawEntity(Entity* entity);
 void drawEverything(void);
 
 //engine.c functions
-void cursesSetup(void);
+bool cursesSetup(void);
 void gameLoop(void);
 void closeGame(void);
 
@@ -57,6 +67,14 @@ void movePlayer(Position newPos);
 Room createRoom(int y, int x, int height, int width);
 void addRoomToMap(Room room);
 void connectRoomCenters(Position centerOne, Position centerTwo);
+
+// fov.c functions
+void makeFOV(Entity* player);
+void clearFOV(Entity* player);
+int getDistance(Position origin, Position target);
+bool isInMap(int y, int x);
+bool lineOfSight(Position origin, Position target);
+int getSign(int a);
 
 // externs
 extern const int MAP_HEIGHT;
