@@ -8,6 +8,11 @@ Entity* createPlayer(Position start_pos)
   newPlayer->pos.x = start_pos.x;
   newPlayer->ch = '@';
   newPlayer->color = COLOR_PAIR(VISIBLE_COLOR);
+  newPlayer->max_hp = 100;
+  newPlayer->hp = newPlayer->max_hp;
+  newPlayer->max_mp = 120;
+  newPlayer->mp = newPlayer->max_mp;
+  newPlayer->attack_power = 20;
   return newPlayer;
 }
 

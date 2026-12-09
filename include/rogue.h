@@ -43,11 +43,17 @@ typedef struct
   Position pos;
   char ch;
   chtype color;
+  int hp;
+  int max_hp;
+  int mp;
+  int max_mp;
+  int attack_power;
 } Entity;
 
 //draw.c functions
 void drawMap(void);
 void drawEntity(Entity* entity);
+void drawInterface(Entity* entity);
 void drawEverything(void);
 
 //engine.c functions
