@@ -5,6 +5,7 @@ const int MAP_WIDTH = 100;
 
 Entity* player;
 Tile** map;
+bool on_battle;
 
 int main(void)
 {
@@ -22,6 +23,7 @@ int main(void)
     map = createMapTiles();
     start_pos = setupMap();
     player = createPlayer(start_pos);
+    on_battle = false;
 
     gameLoop();
 

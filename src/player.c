@@ -54,5 +54,9 @@ void movePlayer(Position newPos)
     player->pos.y = newPos.y;
     player->pos.x = newPos.x;
     makeFOV(player);
+
+    if (map[player->pos.y][player->pos.x].ch == 'M')
+      on_battle = true;
+      
   }
 }

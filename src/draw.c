@@ -28,10 +28,30 @@ void drawEntity(Entity* entity)
   mvaddch(entity->pos.y, entity->pos.x, entity->ch | entity->color);
 } 
 
-void drawInterface(Entity* entity){
-  mvprintw(2, MAP_WIDTH + 1, "HP: %d / %d", entity->hp, entity->max_hp);
-  mvprintw(3, MAP_WIDTH + 1, "MP: %d / %d", entity->mp, entity->max_mp);
-  mvprintw(4, MAP_WIDTH + 1, "Attack Power: %d", entity->attack_power);
+void drawInformation(int y, int x, Entity* entity){
+  mvprintw(y, x, "HP: %d / %d", entity->hp, entity->max_hp);
+  mvprintw(y + 1, x, "MP: %d / %d", entity->mp, entity->max_mp);
+  mvprintw(y + 2, x, "Attack Power: %d", entity->attack_power);
+}
+
+void drawOptions(){
+  mvhline(MAP_HEIGHT - 8, 1            , '-', MAP_WIDTH);
+  mvhline(MAP_HEIGHT    , 1            , '-', MAP_WIDTH);
+  mvvline(MAP_HEIGHT - 7, 0            , '|', 7);
+  mvvline(MAP_HEIGHT - 7, MAP_WIDTH + 1, '|', 7);
+
+  mvprintw(MAP_HEIGHT - 6, 2                        , "1.Physical Attack");
+  mvprintw(MAP_HEIGHT - 6, (MAP_WIDTH / 3) + 2      , "2.Magic Attack");
+  mvprintw(MAP_HEIGHT - 6, ((MAP_WIDTH / 3) * 2) + 2, "3.Defense");
+  mvprintw(MAP_HEIGHT - 4, 2                        , "4.Use Item");
+  mvprintw(MAP_HEIGHT - 4, (MAP_WIDTH / 3) + 2      , "5.Escape");
+}
+
+void drawBattle(){
+  clear();
+  drawInformation(2, 2, player);
+  drawInformation(2, (MAP_WIDTH / 3) * 2, player);
+  drawOptions();
 }
 
 void drawEverything(void)
@@ -39,5 +59,5 @@ void drawEverything(void)
   clear();
   drawMap();
   drawEntity(player);
-  drawInterface(player);
+  drawInformation(2, MAP_WIDTH + 1, player);
 }

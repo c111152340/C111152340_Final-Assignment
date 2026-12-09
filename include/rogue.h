@@ -53,7 +53,9 @@ typedef struct
 //draw.c functions
 void drawMap(void);
 void drawEntity(Entity* entity);
-void drawInterface(Entity* entity);
+void drawInformation(int y, int x, Entity* entity);
+void drawOptions(void);
+void drawBattle(void);
 void drawEverything(void);
 
 //engine.c functions
@@ -89,5 +91,6 @@ extern const int MAP_HEIGHT;
 extern const int MAP_WIDTH;
 extern Entity* player;
 extern Tile** map;
+extern bool on_battle;
 
 #endif

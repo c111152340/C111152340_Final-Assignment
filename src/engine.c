@@ -41,7 +41,13 @@ void gameLoop(void)
     } 
 
     handleInput(ch);
-    drawEverything();
+
+    if (on_battle){
+      drawBattle();
+    }
+    else{
+      drawEverything();
+    }
   } 
 } 
 
