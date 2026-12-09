@@ -34,6 +34,8 @@ typedef struct
   int width;
   Position pos;
   Position center;
+  Position* pos_of_monsters;
+  int num_of_monsters;
 } Room;
 
 typedef struct
@@ -64,7 +66,7 @@ void handleInput(int input);
 void movePlayer(Position newPos);
 
 // room.c functions
-Room createRoom(int y, int x, int height, int width);
+Room createRoom(int y, int x, int height, int width, int num_of_monsters);
 void addRoomToMap(Room room);
 void connectRoomCenters(Position centerOne, Position centerTwo);
 

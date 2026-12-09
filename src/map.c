@@ -23,7 +23,7 @@ Tile** createMapTiles(void)
 
 Position setupMap(void)
 {
-  int y, x, height, width, n_rooms;
+  int y, x, height, width, n_rooms, num_of_monsters;
   n_rooms =  (rand() % 11) + 5;
   Room* rooms = calloc(n_rooms, sizeof(Room));
   Position start_pos;
@@ -34,7 +34,8 @@ Position setupMap(void)
     x = (rand() % (MAP_WIDTH - 20)) + 1;
     height = (rand() % 7) + 3;
     width = (rand() % 15) + 5;
-    rooms[i] = createRoom(y, x, height, width);
+    num_of_monsters = (i == 0) ? 0 : rand() % 3;
+    rooms[i] = createRoom(y, x, height, width, num_of_monsters);
     addRoomToMap(rooms[i]);
 
     if (i > 0)

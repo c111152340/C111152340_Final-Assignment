@@ -17,6 +17,7 @@ void drawMap(void)
       else
       {
         mvaddch(y, x, ' ');
+        // mvaddch(y, x, map[y][x].ch | COLOR_PAIR(SEEN_COLOR));
       }
     } 
   } 

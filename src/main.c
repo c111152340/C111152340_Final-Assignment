@@ -16,7 +16,8 @@ int main(void)
 
   if (compatibleTerminal)
   {
-    srand(time(NULL));
+    // srand(time(NULL));
+    srand(101);
 
     map = createMapTiles();
     start_pos = setupMap();
