@@ -4,7 +4,8 @@ Entity *player;
 Entity *monster;
 Tile **map;
 bool on_battle;
-char battle_message[3][MESSAGE_LEN];
+bool check_backpack;
+char message[3][MESSAGE_LEN];
 
 int main(void)
 {

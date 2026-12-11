@@ -57,6 +57,8 @@ typedef struct
   int attack_power;
   int magic_power;
   int defensive_power;
+  int hp_potion;
+  int mp_potion;
 } Entity;
 
 //battle.c
@@ -64,6 +66,7 @@ void startBattle(void);
 void battle(int input);
 
 //draw.c functions
+void drawItemOptions(void);
 void drawBattle(void);
 void drawEverything(void);
 
@@ -82,11 +85,19 @@ void freeMap(void);
 Entity* createPlayer(Position start_pos);
 void movePlayer(int input);
 
+//item.c function
+void openBackpack(void);
+void useItem(int input);
+
 //input.c
 void handleInput(int input);
 
 //monster.c
 Entity* createMonster(void);
+
+//message.c
+void clearMessages(void);
+void pushMessage(const char *fmt, ...);
 
 // room.c functions
 Room createRoom(int y, int x, int height, int width, int num_of_monsters);
@@ -102,6 +113,7 @@ extern Entity* player;
 extern Entity* monster;
 extern Tile** map;
 extern bool on_battle;
-extern char battle_message[3][MESSAGE_LEN];
+extern bool check_backpack;
+extern char message[3][MESSAGE_LEN];
 
 #endif

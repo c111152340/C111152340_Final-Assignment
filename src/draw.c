@@ -1,5 +1,13 @@
 #include "rogue.h"
 
+static void drawMap(void);
+static void drawEntity(Entity *entity);
+static void drawPlayerInformation(int y, int x, Entity *entity);
+static void drawMonsterInformation(int y, int x, Entity *entity);
+static void drawOptionFramework(void);
+static void drawMessage(void);
+static void drawBattleOptions(void);
+
 static void drawMap(void)
 {
 	for (int y = 0; y < MAP_HEIGHT; y++)
@@ -28,48 +36,89 @@ static void drawEntity(Entity *entity)
 	mvaddch(entity->pos.y, entity->pos.x, entity->ch | entity->color);
 }
 
-static void drawInformation(int y, int x, Entity *entity)
+static void drawPlayerInformation(int y, int x, Entity *entity)
 {
-	mvprintw(y, x, "%c", entity->ch);
-	mvprintw(y + 1, x, "HP: %d / %d", entity->hp, entity->max_hp);
-	mvprintw(y + 2, x, "MP: %d / %d", entity->mp, entity->max_mp);
-	mvprintw(y + 3, x, "Attack Power: %d", entity->attack_power);
-	mvprintw(y + 4, x, "Magic Power: %d", entity->magic_power);
-	mvprintw(y + 5, x, "Defensive Power: %d", entity->defensive_power);
+	mvprintw(y		, x, "%c", entity->ch);
+	mvprintw(y + 1	, x, "HP: %d / %d", entity->hp, entity->max_hp);
+	mvprintw(y + 2	, x, "MP: %d / %d", entity->mp, entity->max_mp);
+	mvprintw(y + 3	, x, "Attack Power: %d", entity->attack_power);
+	mvprintw(y + 4	, x, "Magic Power: %d", entity->magic_power);
+	mvprintw(y + 5	, x, "Defensive Power: %d", entity->defensive_power);
+	mvprintw(y + 6	, x, "HP Potion: %d", entity->hp_potion);
+	mvprintw(y + 7	, x, "MP Potion: %d", entity->mp_potion);
 }
 
-static void drawOptions()
+static void drawMonsterInformation(int y, int x, Entity *entity)
 {
-	mvprintw(MAP_HEIGHT - 11, 1, "%s", battle_message[2]);
-	mvprintw(MAP_HEIGHT - 10, 1, "%s", battle_message[1]);
-	mvprintw(MAP_HEIGHT - 9, 1, "%s", battle_message[0]);
+	mvprintw(y		, x, "%c", entity->ch);
+	mvprintw(y + 1	, x, "HP: %d / %d", entity->hp, entity->max_hp);
+	mvprintw(y + 2	, x, "MP: %d / %d", entity->mp, entity->max_mp);
+	mvprintw(y + 3	, x, "Attack Power: %d", entity->attack_power);
+	mvprintw(y + 4	, x, "Magic Power: %d", entity->magic_power);
+	mvprintw(y + 5	, x, "Defensive Power: %d", entity->defensive_power);
+}
 
-	mvhline(MAP_HEIGHT - 8, 1, '-', MAP_WIDTH);
-	mvhline(MAP_HEIGHT, 1, '-', MAP_WIDTH);
-	mvvline(MAP_HEIGHT - 7, 0, '|', 7);
-	mvvline(MAP_HEIGHT - 7, MAP_WIDTH + 1, '|', 7);
+static void drawOptionFramework(){
+	mvhline(MAP_HEIGHT - 8	, 1				, '-', MAP_WIDTH);
+	mvhline(MAP_HEIGHT		, 1				, '-', MAP_WIDTH);
+	mvvline(MAP_HEIGHT - 7	, 0				, '|', 7);
+	mvvline(MAP_HEIGHT - 7	, MAP_WIDTH + 1	, '|', 7);
+}
 
-	mvprintw(MAP_HEIGHT - 6, 2, "1.Physical Attack");
-	mvprintw(MAP_HEIGHT - 6, (MAP_WIDTH / 3) + 2, "2.Magic Attack");
-	mvprintw(MAP_HEIGHT - 6, ((MAP_WIDTH / 3) * 2) + 2, "3.Defense");
-	mvprintw(MAP_HEIGHT - 4, 2, "4.Use Item");
-	mvprintw(MAP_HEIGHT - 4, (MAP_WIDTH / 3) + 2, "5.Escape");
+static void drawMessage(){
+	mvprintw(MAP_HEIGHT - 11, 1, "%s", message[2]);
+	mvprintw(MAP_HEIGHT - 10, 1, "%s", message[1]);
+	mvprintw(MAP_HEIGHT - 9, 1, "%s", message[0]);
+}
+
+static void drawBattleOptions()
+{
+	drawMessage();
+
+	drawOptionFramework();
+
+	mvprintw(MAP_HEIGHT - 6, 2							, "1.Physical Attack");
+	mvprintw(MAP_HEIGHT - 6, (MAP_WIDTH / 3) + 2		, "2.Magic Attack");
+	mvprintw(MAP_HEIGHT - 6, ((MAP_WIDTH / 3) * 2) + 2	, "3.Defense");
+	mvprintw(MAP_HEIGHT - 4, 2							, "4.Use Item");
+	mvprintw(MAP_HEIGHT - 4, (MAP_WIDTH / 3) + 2		, "5.Escape");
+}
+
+void drawItemOptions()
+{
+	erase();
+
+	drawPlayerInformation(2, 2, player);
+
+	drawMessage();
+
+	drawOptionFramework();
+
+	mvprintw(MAP_HEIGHT - 6, 2							, "1.HP Potion");
+	mvprintw(MAP_HEIGHT - 6, (MAP_WIDTH / 3) + 2		, "2.MP Potion");
+	mvprintw(MAP_HEIGHT - 6, ((MAP_WIDTH / 3) * 2) + 2	, "3.Quit");
+
+	refresh();
 }
 
 void drawBattle()
 {
 	erase();
-	drawInformation(2, 2, player);
-	drawInformation(2, (MAP_WIDTH / 3) * 2, monster);
-	drawOptions();
+
+	drawPlayerInformation(2, 2, player);
+	drawMonsterInformation(2, (MAP_WIDTH / 3) * 2, monster);
+
+	drawBattleOptions();
+
 	refresh();
 }
 
 void drawEverything(void)
 {
 	erase();
+	clearMessages();
 	drawMap();
 	drawEntity(player);
-	drawInformation(2, MAP_WIDTH + 1, player);
+	drawPlayerInformation(2, MAP_WIDTH + 1, player);
 	refresh();
 }

@@ -37,6 +37,7 @@ void newGame()
 	Position start_pos = setupMap();
 	player = createPlayer(start_pos);
 	on_battle = false;
+	check_backpack = false;
 }
 
 void gameLoop(void)

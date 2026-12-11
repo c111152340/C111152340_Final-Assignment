@@ -2,7 +2,9 @@
 
 void handleInput(int input)
 {
-	if (on_battle)
+	if (check_backpack)
+		useItem(input);
+	else if (on_battle)
 		battle(input);
 	else
 		movePlayer(input);

@@ -15,6 +15,8 @@ Entity *createPlayer(Position start_pos)
 	newPlayer->attack_power = 20;
 	newPlayer->magic_power = 40;
 	newPlayer->defensive_power = 0;
+	newPlayer->hp_potion = 5;
+	newPlayer->mp_potion = 5;
 	return newPlayer;
 }
 
@@ -41,6 +43,12 @@ void movePlayer(int input)
 	case 'd':
 		newPos.x++;
 		break;
+	
+	case 'b':
+		openBackpack();
+		return;
+		break;
+
 	default:
 		return;
 		break;
@@ -63,3 +71,4 @@ void movePlayer(int input)
 		}
 	}
 }
+

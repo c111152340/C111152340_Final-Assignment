@@ -2,8 +2,6 @@
 
 #define BATTLE_DELAY_MS 2000
 
-static void clearBattleMessages(void);
-static void pushBattleMessage(const char *fmt, ...);
 static void pauseForReading(void);
 static void endBattle(void);
 static void win(void);
@@ -20,27 +18,12 @@ void startBattle();
 void battle(int input);
 
 
-static void clearBattleMessages()
-{
-    strcpy(battle_message[2], "");
-    strcpy(battle_message[1], "");
-    strcpy(battle_message[0], "");
-}
 
-static void pushBattleMessage(const char *fmt, ...)
-{
-    strcpy(battle_message[2], battle_message[1]);
-    strcpy(battle_message[1], battle_message[0]);
-    va_list args;
-    va_start(args, fmt);
-    vsnprintf(battle_message[0], sizeof(battle_message[0]), fmt, args);
-    va_end(args);
-}
 
 void startBattle()
 {
     on_battle = true;
-    clearBattleMessages();
+    clearMessages();
     monster = createMonster();
     drawBattle();
 }
@@ -60,7 +43,7 @@ static void endBattle(void)
 
 static void win()
 {
-    pushBattleMessage("You Win!(press any key to quit)");
+    pushMessage("You Win!(press any key to quit)");
     drawBattle();
     getch();
 
@@ -71,7 +54,7 @@ static void win()
 
 static void lose()
 {
-    pushBattleMessage("You Lose!(press any key to new game)");
+    pushMessage("You Lose!(press any key to new game)");
     drawBattle();
     getch();
     newGame();
@@ -92,7 +75,7 @@ static void monsterRound()
 static void physical_Attack(Entity *order_giver, Entity *target)
 {
     target->hp -= (order_giver->attack_power > target->defensive_power) ? order_giver->attack_power - target->defensive_power : 0;
-    pushBattleMessage("%c hits %c with a physical attack for %d damage.",
+    pushMessage("%c hits %c with a physical attack for %d damage.",
                       order_giver->ch, target->ch, order_giver->attack_power - target->defensive_power);
 }
 
@@ -102,24 +85,24 @@ static void magic_Attack(Entity *order_giver, Entity *target)
     {
         target->hp -= (order_giver->magic_power > target->defensive_power) ? order_giver->magic_power - target->defensive_power : 0;
         order_giver->mp -= 20;
-        pushBattleMessage("%c hits %c with a magic attack for %d damage.",
+        pushMessage("%c hits %c with a magic attack for %d damage.",
                           order_giver->ch, target->ch, order_giver->magic_power - target->defensive_power);
     }
     else
     {
-        pushBattleMessage("%c don't have enough mp to use magic.", order_giver->ch);
+        pushMessage("%c don't have enough mp to use magic.", order_giver->ch);
     }
 }
 
 static void defense(Entity *order_giver)
 {
     order_giver->defensive_power += 10;
-    pushBattleMessage("%c uses defense to increase defensive power by 10 points.", order_giver->ch);
+    pushMessage("%c uses defense to increase defensive power by 10 points.", order_giver->ch);
 }
 
 static void escape()
 {
-    pushBattleMessage("You Escape.(press any key to quit)");
+    pushMessage("You Escape.(press any key to quit)");
     drawBattle();
     getch();
     endBattle();
@@ -143,6 +126,7 @@ static bool battle_option(int input, Entity *order_giver, Entity *target)
         break;
 
     case 4:
+        openBackpack();
         break;
 
     case 5:
@@ -163,7 +147,7 @@ void battle(int input)
 {
 
     // player
-    if (!playerRound(input)){
+    if (!playerRound(input) || check_backpack){
         return;
     }
 
