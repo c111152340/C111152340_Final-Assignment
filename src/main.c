@@ -1,38 +1,34 @@
 #include "rogue.h"
 
-const int MAP_HEIGHT = 25;
-const int MAP_WIDTH = 100;
-
-Entity* player;
-Tile** map;
+Entity *player;
+Entity *monster;
+Tile **map;
 bool on_battle;
+char battle_message[3][MESSAGE_LEN];
 
 int main(void)
 {
 
-  Position start_pos;
-  bool compatibleTerminal;
+	Position start_pos;
+	bool compatibleTerminal;
 
-  compatibleTerminal = cursesSetup();
+	compatibleTerminal = cursesSetup();
 
-  if (compatibleTerminal)
-  {
-    // srand(time(NULL));
-    srand(101);
+	if (compatibleTerminal)
+	{
+		// srand(time(NULL));
+		srand(101);
 
-    map = createMapTiles();
-    start_pos = setupMap();
-    player = createPlayer(start_pos);
-    on_battle = false;
+		newGame();
 
-    gameLoop();
+		gameLoop();
 
-    closeGame();
-  }
-  else
-  {
-    endwin();
-  }
+		closeGame();
+	}
+	else
+	{
+		endwin();
+	}
 
-  return 0;
+	return 0;
 }

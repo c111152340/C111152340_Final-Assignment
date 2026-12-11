@@ -1,58 +1,64 @@
 #include "rogue.h"
 
+
+
 bool cursesSetup(void)
-{ 
-  initscr();
-  noecho();
-  curs_set(0);
+{
+	initscr();
+	noecho();
+	curs_set(0);
 
-  if (has_colors())
-  {
-    start_color();
+	if (has_colors())
+	{
+		start_color();
 
-    init_pair(VISIBLE_COLOR, COLOR_WHITE, COLOR_BLACK);
-    if (COLORS >= 256)
-      init_pair(SEEN_COLOR, 244, COLOR_BLACK);
-    else
-      init_pair(SEEN_COLOR, COLOR_BLUE, COLOR_BLACK);
-    
-    return true;
-  }
-  else
-  {
-    mvprintw(20, 50, "Your system doesn't support color. Can't start game!");
-    getch();
-    return false;
-  }
+		init_pair(VISIBLE_COLOR, COLOR_WHITE, COLOR_BLACK);
+		if (COLORS >= 256)
+			init_pair(SEEN_COLOR, 244, COLOR_BLACK);
+		else
+			init_pair(SEEN_COLOR, COLOR_BLUE, COLOR_BLACK);
+
+		return true;
+	}
+	else
+	{
+		mvprintw(20, 50, "Your system doesn't support color. Can't start game!");
+		getch();
+		return false;
+	}
+}
+
+void newGame()
+{
+	free(player);
+	free(monster);
+	free(map);
+	map = createMapTiles();
+	Position start_pos = setupMap();
+	player = createPlayer(start_pos);
+	on_battle = false;
 }
 
 void gameLoop(void)
-{ 
-  int ch;
+{
+	int ch;
 
-  makeFOV(player);
-  drawEverything();
+	makeFOV(player);
+	drawEverything();
 
-  while(ch = getch())
-  { 
-    if (ch == 'q')
-    { 
-      break;
-    } 
+	while (ch = getch())
+	{
+		if (ch == 'q')
+		{
+			break;
+		}
 
-    handleInput(ch);
-
-    if (on_battle){
-      drawBattle();
-    }
-    else{
-      drawEverything();
-    }
-  } 
-} 
+		handleInput(ch);
+	}
+}
 
 void closeGame(void)
-{ 
-  endwin();
-  free(player);
+{
+	endwin();
+	free(player);
 }

@@ -1,5 +1,6 @@
 {
     "files.associations": {
-        "rogue.h": "c"
+        "rogue.h": "c",
+        "cmath": "c"
     }
 }

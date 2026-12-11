@@ -7,10 +7,17 @@
 #include <stdlib.h>
 #include <time.h>
 #include <math.h>
+#include <string.h>
+#include <stdarg.h>
+
+#define MAP_HEIGHT 25
+#define MAP_WIDTH 100
 
 // color pairs
 #define VISIBLE_COLOR 1
 #define SEEN_COLOR 2
+
+#define MESSAGE_LEN 100
 
 typedef struct
 {
@@ -48,18 +55,21 @@ typedef struct
   int mp;
   int max_mp;
   int attack_power;
+  int magic_power;
+  int defensive_power;
 } Entity;
 
+//battle.c
+void startBattle(void);
+void battle(int input);
+
 //draw.c functions
-void drawMap(void);
-void drawEntity(Entity* entity);
-void drawInformation(int y, int x, Entity* entity);
-void drawOptions(void);
 void drawBattle(void);
 void drawEverything(void);
 
 //engine.c functions
 bool cursesSetup(void);
+void newGame(void);
 void gameLoop(void);
 void closeGame(void);
 
@@ -70,8 +80,13 @@ void freeMap(void);
 
 // player.c functions
 Entity* createPlayer(Position start_pos);
+void movePlayer(int input);
+
+//input.c
 void handleInput(int input);
-void movePlayer(Position newPos);
+
+//monster.c
+Entity* createMonster(void);
 
 // room.c functions
 Room createRoom(int y, int x, int height, int width, int num_of_monsters);
@@ -81,16 +96,12 @@ void connectRoomCenters(Position centerOne, Position centerTwo);
 // fov.c functions
 void makeFOV(Entity* player);
 void clearFOV(Entity* player);
-int getDistance(Position origin, Position target);
-bool isInMap(int y, int x);
-bool lineOfSight(Position origin, Position target);
-int getSign(int a);
 
 // externs
-extern const int MAP_HEIGHT;
-extern const int MAP_WIDTH;
 extern Entity* player;
+extern Entity* monster;
 extern Tile** map;
 extern bool on_battle;
+extern char battle_message[3][MESSAGE_LEN];
 
 #endif
