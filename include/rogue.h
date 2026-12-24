@@ -83,30 +83,35 @@ void drawEverything(void);
 bool cursesSetup(void);
 void newGame(void);
 void gameLoop(void);
+void endGame(void);
 void closeGame(void);
+
+// fov.c functions
+void makeFOV(Entity* player);
+void clearFOV(Entity* player);
+
+//input.c
+void handleInput(int input);
+
+//item.c function
+void openBackpack(void);
+void useItem(int input);
 
 //map.c functions
 Tile** createMapTiles(void);
 Position setupMap(void);
 void freeMap(void);
 
-// player.c functions
-Entity* createPlayer(Position start_pos);
-void movePlayer(int input);
-
-//item.c function
-void openBackpack(void);
-void useItem(int input);
-
-//input.c
-void handleInput(int input);
+//message.c
+void clearMessages(void);
+void pushMessage(const char *fmt, ...);
 
 //monster.c
 Entity* createMonster(void);
 
-//message.c
-void clearMessages(void);
-void pushMessage(const char *fmt, ...);
+// player.c functions
+Entity* createPlayer(Position start_pos);
+void movePlayer(int input);
 
 // room.c functions
 Room createRoom(int y, int x, int height, int width, int num_of_monsters);
@@ -119,9 +124,7 @@ void addShopToMap(Room room);
 void enterStore(void);
 void shopping(int input);
 
-// fov.c functions
-void makeFOV(Entity* player);
-void clearFOV(Entity* player);
+
 
 // externs
 extern Entity* player;

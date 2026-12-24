@@ -1,5 +1,9 @@
 #include "rogue.h"
 
+Entity *createPlayer(Position start_pos);
+void movePlayer(int input);
+
+
 Entity *createPlayer(Position start_pos)
 {
 	Entity *newPlayer = calloc(1, sizeof(Entity));
@@ -8,7 +12,7 @@ Entity *createPlayer(Position start_pos)
 	newPlayer->pos.x = start_pos.x;
 	newPlayer->ch = '@';
 	newPlayer->color = COLOR_PAIR(VISIBLE_COLOR);
-	newPlayer->max_hp = 200;
+	newPlayer->max_hp = 10;
 	newPlayer->hp = newPlayer->max_hp;
 	newPlayer->max_mp = 120;
 	newPlayer->mp = newPlayer->max_mp;

@@ -1,5 +1,10 @@
 #include "rogue.h"
 
+bool cursesSetup(void);
+void newGame(void);
+void gameLoop(void);
+void endGame(void);
+void closeGame(void);
 
 
 bool cursesSetup(void)
@@ -28,13 +33,14 @@ bool cursesSetup(void)
 	}
 }
 
-void newGame()
+void newGame(void)
 {
 	map = createMapTiles();
 	Position start_pos = setupMap();
 	player = createPlayer(start_pos);
 	on_battle = false;
 	check_backpack = false;
+	on_store = false;
 }
 
 void gameLoop(void)
@@ -59,10 +65,11 @@ void endGame(void){
 	free(player);
 	free(monster);
 	free(map);
+	free(storeProducts);
 }
 
 void closeGame(void)
 {
+	endGame();
 	endwin();
-	free(player);
 }

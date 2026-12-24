@@ -1,6 +1,12 @@
 #include "rogue.h"
 
 static void buyHpPotion(void);
+static void buyMpPotion(void);
+
+Room createShop(int y, int x, int height, int width);
+void addShopToMap(Room room);
+void enterStore(void);
+void shopping(int input);
 
 Room createShop(int y, int x, int height, int width)
 {
@@ -37,7 +43,7 @@ void addShopToMap(Room room)
     }
 }
 
-static void buyHpPotion(){
+static void buyHpPotion(void){
     if (storeProducts->num_of_hp_potion <= 0){
         pushMessage("HP potions are sold out.");
     }
@@ -52,7 +58,7 @@ static void buyHpPotion(){
     }
 }
 
-static void buyMpPotion(){
+static void buyMpPotion(void){
     if (storeProducts->num_of_mp_potion <= 0){
         pushMessage("MP potions are sold out.");
     }
@@ -67,7 +73,7 @@ static void buyMpPotion(){
     }
 }
 
-void enterStore(){
+void enterStore(void){
     on_store = true;
     drawStoreOptions();
 }

@@ -11,16 +11,16 @@ static void monsterRound(void);
 static void physical_Attack(Entity *order_giver, Entity *target);
 static void magic_Attack(Entity *order_giver, Entity *target);
 static void defense(Entity *order_giver);
-static void escape();
+static void escape(void);
 static bool battle_option(int input, Entity *order_giver, Entity *target);
 
-void startBattle();
+void startBattle(void);
 void battle(int input);
 
 
 
 
-void startBattle()
+void startBattle(void)
 {
     on_battle = true;
     clearMessages();
@@ -28,7 +28,7 @@ void startBattle()
     drawBattle();
 }
 
-static void pauseForReading()
+static void pauseForReading(void)
 {
     drawBattle();
     napms(BATTLE_DELAY_MS);
@@ -41,7 +41,7 @@ static void endBattle(void)
     on_battle = false;
 }
 
-static void win()
+static void win(void)
 {
     pushMessage("You Win! obtained 50 coins(press any key to quit)");
     player->coins += monster->coins;
@@ -53,11 +53,12 @@ static void win()
     drawEverything();
 }
 
-static void lose()
+static void lose(void)
 {
     pushMessage("You Lose!(press any key to new game)");
     drawBattle();
     getch();
+    endGame();
     newGame();
     makeFOV(player);
     drawEverything();
@@ -68,7 +69,7 @@ static bool playerRound(int input)
     return battle_option(input - '0', player, monster);
 }
 
-static void monsterRound()
+static void monsterRound(void)
 {
     battle_option((rand() % 3) + 1, monster, player);
 }
@@ -101,7 +102,7 @@ static void defense(Entity *order_giver)
     pushMessage("%c uses defense to increase defensive power by 10 points.", order_giver->ch);
 }
 
-static void escape()
+static void escape(void)
 {
     pushMessage("You Escape.(press any key to quit)");
     drawBattle();

@@ -1,9 +1,12 @@
 #include "rogue.h"
 
-static void useHpPotion();
-static void usempPotion();
+static void useHpPotion(void);
+static void useMpPotion(void);
 
-static void useHpPotion(){
+void openBackpack(void);
+void useItem(int input);
+
+static void useHpPotion(void){
     if (player->hp_potion > 0){
         player->hp += (player->max_hp - player->hp >= 20) ? 20 : player->max_hp - player->hp;
         player->hp_potion--;
@@ -14,7 +17,7 @@ static void useHpPotion(){
     }
 }
 
-static void usempPotion(){
+static void useMpPotion(void){
     if (player->mp_potion > 0){
         player->mp += (player->max_mp - player->mp >= 20) ? 20 : player->max_mp - player->mp;
         player->mp_potion--;
@@ -25,7 +28,7 @@ static void usempPotion(){
     }
 }
 
-void openBackpack(){
+void openBackpack(void){
     check_backpack = true;
     drawBackpackOptions();
 }
@@ -38,7 +41,7 @@ void useItem(int input){
         break;
 
     case '2':
-        usempPotion();
+        useMpPotion();
         break;
 
     case '3':

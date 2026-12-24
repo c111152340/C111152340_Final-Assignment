@@ -1,5 +1,9 @@
 #include "rogue.h"
 
+Tile **createMapTiles(void);
+Position setupMap(void);
+void freeMap(void);
+
 Tile **createMapTiles(void)
 {
 	Tile **tiles = calloc(MAP_HEIGHT, sizeof(Tile *));

@@ -1,5 +1,9 @@
 #include "rogue.h"
 
+Room createRoom(int y, int x, int height, int width, int num_of_monsters);
+void addRoomToMap(Room room);
+void connectRoomCenters(Position centerOne, Position centerTwo);
+
 Room createRoom(int y, int x, int height, int width, int num_of_monsters)
 {
 	Room newRoom;

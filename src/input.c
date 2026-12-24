@@ -1,5 +1,7 @@
 #include "rogue.h"
 
+void handleInput(int input);
+
 void handleInput(int input)
 {
 	if (check_backpack)

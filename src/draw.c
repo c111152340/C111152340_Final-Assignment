@@ -8,6 +8,12 @@ static void drawOptionFramework(void);
 static void drawMessage(void);
 static void drawBattleOptions(void);
 
+void drawStoreOptions(void);
+void drawBackpackOptions(void);
+void drawBattle(void);
+void drawEverything(void);
+
+
 static void drawMap(void)
 {
 	for (int y = 0; y < MAP_HEIGHT; y++)
@@ -59,20 +65,20 @@ static void drawMonsterInformation(int y, int x, Entity *entity)
 	mvprintw(y + 5	, x, "Defensive Power: %d", entity->defensive_power);
 }
 
-static void drawOptionFramework(){
+static void drawOptionFramework(void){
 	mvhline(MAP_HEIGHT - 8	, 1				, '-', MAP_WIDTH);
 	mvhline(MAP_HEIGHT		, 1				, '-', MAP_WIDTH);
 	mvvline(MAP_HEIGHT - 7	, 0				, '|', 7);
 	mvvline(MAP_HEIGHT - 7	, MAP_WIDTH + 1	, '|', 7);
 }
 
-static void drawMessage(){
+static void drawMessage(void){
 	mvprintw(MAP_HEIGHT - 11, 1, "%s", message[2]);
 	mvprintw(MAP_HEIGHT - 10, 1, "%s", message[1]);
 	mvprintw(MAP_HEIGHT - 9, 1, "%s", message[0]);
 }
 
-static void drawBattleOptions()
+static void drawBattleOptions(void)
 {
 	drawMessage();
 
@@ -85,7 +91,7 @@ static void drawBattleOptions()
 	mvprintw(MAP_HEIGHT - 4, (MAP_WIDTH / 3) + 2		, "5.Escape");
 }
 
-void drawStoreOptions()
+void drawStoreOptions(void)
 {
 	erase();
 
@@ -109,7 +115,7 @@ void drawStoreOptions()
 	refresh();
 }
 
-void drawBackpackOptions()
+void drawBackpackOptions(void)
 {
 	erase();
 
@@ -126,7 +132,7 @@ void drawBackpackOptions()
 	refresh();
 }
 
-void drawBattle()
+void drawBattle(void)
 {
 	erase();
 

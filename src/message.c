@@ -1,7 +1,9 @@
 #include "rogue.h"
 
+void clearMessages(void);
+void pushMessage(const char *fmt, ...);
 
-void clearMessages()
+void clearMessages(void)
 {
     strcpy(message[2], "");
     strcpy(message[1], "");

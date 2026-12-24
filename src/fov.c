@@ -5,6 +5,9 @@ static bool isInMap(int y, int x);
 static bool lineOfSight(Position origin, Position target);
 static int getSign(int a);
 
+void makeFOV(Entity *player);
+void clearFOV(Entity *player);
+
 static int getDistance(Position origin, Position target)
 {
 	double dy, dx;

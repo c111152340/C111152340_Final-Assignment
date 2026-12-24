@@ -1,6 +1,8 @@
 #include "rogue.h"
 
-Entity *createMonster()
+Entity *createMonster(void);
+
+Entity *createMonster(void)
 {
 	Entity *newMonster = calloc(1, sizeof(Entity));
 
