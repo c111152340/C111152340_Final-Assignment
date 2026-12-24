@@ -17,6 +17,7 @@ Entity *createPlayer(Position start_pos)
 	newPlayer->defensive_power = 0;
 	newPlayer->hp_potion = 5;
 	newPlayer->mp_potion = 5;
+	newPlayer->coins = 0;
 	return newPlayer;
 }
 
@@ -64,6 +65,9 @@ void movePlayer(int input)
 		if (map[player->pos.y][player->pos.x].ch == 'M')
 		{
 			startBattle();
+		}
+		else if (map[player->pos.y][player->pos.x].ch == '$'){
+			enterStore();
 		}
 		else
 		{

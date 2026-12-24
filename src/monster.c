@@ -12,5 +12,6 @@ Entity *createMonster()
 	newMonster->attack_power = 20;
 	newMonster->magic_power = 40;
 	newMonster->defensive_power = 0;
+	newMonster->coins = 50;
 	return newMonster;
 }

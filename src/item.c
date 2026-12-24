@@ -27,7 +27,7 @@ static void usempPotion(){
 
 void openBackpack(){
     check_backpack = true;
-    drawItemOptions();
+    drawBackpackOptions();
 }
 
 void useItem(int input){
@@ -54,5 +54,5 @@ void useItem(int input){
         return;
         break;
     }
-    drawItemOptions();
+    drawBackpackOptions();
 }

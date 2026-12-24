@@ -59,14 +59,23 @@ typedef struct
   int defensive_power;
   int hp_potion;
   int mp_potion;
+  int coins;
 } Entity;
+
+typedef struct
+{
+  int num_of_hp_potion;
+  int num_of_mp_potion;
+}StoreProducts;
+
 
 //battle.c
 void startBattle(void);
 void battle(int input);
 
 //draw.c functions
-void drawItemOptions(void);
+void drawStoreOptions(void);
+void drawBackpackOptions(void);
 void drawBattle(void);
 void drawEverything(void);
 
@@ -104,6 +113,12 @@ Room createRoom(int y, int x, int height, int width, int num_of_monsters);
 void addRoomToMap(Room room);
 void connectRoomCenters(Position centerOne, Position centerTwo);
 
+//shop.c
+Room createShop(int y, int x, int height, int width);
+void addShopToMap(Room room);
+void enterStore(void);
+void shopping(int input);
+
 // fov.c functions
 void makeFOV(Entity* player);
 void clearFOV(Entity* player);
@@ -112,8 +127,10 @@ void clearFOV(Entity* player);
 extern Entity* player;
 extern Entity* monster;
 extern Tile** map;
+extern StoreProducts *storeProducts;
 extern bool on_battle;
 extern bool check_backpack;
+extern bool on_store;
 extern char message[3][MESSAGE_LEN];
 
 #endif

@@ -43,7 +43,8 @@ static void endBattle(void)
 
 static void win()
 {
-    pushMessage("You Win!(press any key to quit)");
+    pushMessage("You Win! obtained 50 coins(press any key to quit)");
+    player->coins += monster->coins;
     drawBattle();
     getch();
 

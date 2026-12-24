@@ -24,8 +24,8 @@ static void drawMap(void)
 			}
 			else
 			{
-				mvaddch(y, x, ' ');
-				// mvaddch(y, x, map[y][x].ch | COLOR_PAIR(SEEN_COLOR));
+				// mvaddch(y, x, ' ');
+				mvaddch(y, x, map[y][x].ch | COLOR_PAIR(SEEN_COLOR));
 			}
 		}
 	}
@@ -44,8 +44,9 @@ static void drawPlayerInformation(int y, int x, Entity *entity)
 	mvprintw(y + 3	, x, "Attack Power: %d", entity->attack_power);
 	mvprintw(y + 4	, x, "Magic Power: %d", entity->magic_power);
 	mvprintw(y + 5	, x, "Defensive Power: %d", entity->defensive_power);
-	mvprintw(y + 6	, x, "HP Potion: %d", entity->hp_potion);
-	mvprintw(y + 7	, x, "MP Potion: %d", entity->mp_potion);
+	mvprintw(y + 6	, x, "Coins: %d", entity->coins);
+	mvprintw(y + 7	, x, "HP Potion: %d", entity->hp_potion);
+	mvprintw(y + 8	, x, "MP Potion: %d", entity->mp_potion);
 }
 
 static void drawMonsterInformation(int y, int x, Entity *entity)
@@ -84,7 +85,31 @@ static void drawBattleOptions()
 	mvprintw(MAP_HEIGHT - 4, (MAP_WIDTH / 3) + 2		, "5.Escape");
 }
 
-void drawItemOptions()
+void drawStoreOptions()
+{
+	erase();
+
+	drawPlayerInformation(2, 2, player);
+
+	drawMessage();
+
+	drawOptionFramework();
+
+	mvprintw(MAP_HEIGHT - 6, 2	 				 , "1.HP Potion");
+	mvprintw(MAP_HEIGHT - 5, 2			 		 , "Quantity: %d", storeProducts->num_of_hp_potion);
+	mvprintw(MAP_HEIGHT - 4, 2					 , "Price:10");
+	
+	
+	mvprintw(MAP_HEIGHT - 6, (MAP_WIDTH / 3) + 2 , "2.MP Potion");
+	mvprintw(MAP_HEIGHT - 5, (MAP_WIDTH / 3) + 2 , "Quantity: %d", storeProducts->num_of_mp_potion);
+	mvprintw(MAP_HEIGHT - 4, (MAP_WIDTH / 3) + 2 , "Price:10");
+
+	mvprintw(MAP_HEIGHT - 6, ((MAP_WIDTH / 3) * 2) + 2	, "3.leave store");
+
+	refresh();
+}
+
+void drawBackpackOptions()
 {
 	erase();
 

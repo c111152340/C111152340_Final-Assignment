@@ -6,6 +6,8 @@ void handleInput(int input)
 		useItem(input);
 	else if (on_battle)
 		battle(input);
+	else if (on_store)
+		shopping(input);
 	else
 		movePlayer(input);
 }

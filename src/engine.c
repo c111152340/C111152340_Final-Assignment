@@ -30,9 +30,6 @@ bool cursesSetup(void)
 
 void newGame()
 {
-	free(player);
-	free(monster);
-	free(map);
 	map = createMapTiles();
 	Position start_pos = setupMap();
 	player = createPlayer(start_pos);
@@ -56,6 +53,12 @@ void gameLoop(void)
 
 		handleInput(ch);
 	}
+}
+
+void endGame(void){
+	free(player);
+	free(monster);
+	free(map);
 }
 
 void closeGame(void)

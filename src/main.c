@@ -3,8 +3,10 @@
 Entity *player;
 Entity *monster;
 Tile **map;
+StoreProducts *storeProducts;
 bool on_battle;
 bool check_backpack;
+bool on_store;
 char message[3][MESSAGE_LEN];
 
 int main(void)
