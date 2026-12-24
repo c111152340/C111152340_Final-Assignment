@@ -10,6 +10,8 @@ void handleInput(int input)
 		battle(input);
 	else if (on_store)
 		shopping(input);
+	else if (on_stairs)
+		stairInput(input);
 	else
 		movePlayer(input);
 }

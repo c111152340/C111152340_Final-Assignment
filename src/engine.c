@@ -41,6 +41,7 @@ void newGame(void)
 	on_battle = false;
 	check_backpack = false;
 	on_store = false;
+	on_stairs = false;
 }
 
 void gameLoop(void)
@@ -62,10 +63,8 @@ void gameLoop(void)
 }
 
 void endGame(void){
-	free(player);
-	free(monster);
-	free(map);
-	free(storeProducts);
+	freePlayer();
+	freeMap();
 }
 
 void closeGame(void)

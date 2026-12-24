@@ -42,6 +42,7 @@ Position setupMap(void)
 		if(i == n_rooms - 1){
 			rooms[i] = createShop(y, x, height, width);
 			addShopToMap(rooms[i]);
+			addStairToMap(rooms[i]);
 		}
 		else{
 			num_of_monsters = (i == 0) ? 0 : rand() % 3;
@@ -70,5 +71,7 @@ void freeMap(void)
 	{
 		free(map[y]);
 	}
+	free(monster);
 	free(map);
+	free(storeProducts);
 }
