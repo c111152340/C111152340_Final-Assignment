@@ -7,6 +7,7 @@ StoreProducts *storeProducts;
 bool on_battle;
 bool check_backpack;
 bool on_store;
+bool on_stairs;
 char message[3][MESSAGE_LEN];
 
 int main(void)

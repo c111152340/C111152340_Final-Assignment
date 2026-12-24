@@ -8,6 +8,7 @@ static void drawOptionFramework(void);
 static void drawMessage(void);
 static void drawBattleOptions(void);
 
+void drawUpstairOptions(void);
 void drawStoreOptions(void);
 void drawBackpackOptions(void);
 void drawBattle(void);
@@ -30,8 +31,8 @@ static void drawMap(void)
 			}
 			else
 			{
-				// mvaddch(y, x, ' ');
-				mvaddch(y, x, map[y][x].ch | COLOR_PAIR(SEEN_COLOR));
+				mvaddch(y, x, ' ');
+				// mvaddch(y, x, map[y][x].ch | COLOR_PAIR(SEEN_COLOR));
 			}
 		}
 	}
@@ -89,6 +90,19 @@ static void drawBattleOptions(void)
 	mvprintw(MAP_HEIGHT - 6, ((MAP_WIDTH / 3) * 2) + 2	, "3.Defense");
 	mvprintw(MAP_HEIGHT - 4, 2							, "4.Use Item");
 	mvprintw(MAP_HEIGHT - 4, (MAP_WIDTH / 3) + 2		, "5.Escape");
+}
+
+void drawUpstairOptions(void){
+	erase();
+
+	drawOptionFramework();
+
+	mvprintw(MAP_HEIGHT - 6, 2					, "Do you want to go upstairs?");
+
+	mvprintw(MAP_HEIGHT - 4, 2					, "1.yes");
+	mvprintw(MAP_HEIGHT - 4, (MAP_WIDTH / 3) + 2, "2.no");
+
+	refresh();
 }
 
 void drawStoreOptions(void)

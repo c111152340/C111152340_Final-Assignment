@@ -74,6 +74,7 @@ void startBattle(void);
 void battle(int input);
 
 //draw.c functions
+void drawUpstairOptions(void);
 void drawStoreOptions(void);
 void drawBackpackOptions(void);
 void drawBattle(void);
@@ -89,6 +90,7 @@ void closeGame(void);
 // fov.c functions
 void makeFOV(Entity* player);
 void clearFOV(Entity* player);
+
 
 //input.c
 void handleInput(int input);
@@ -112,6 +114,7 @@ Entity* createMonster(void);
 // player.c functions
 Entity* createPlayer(Position start_pos);
 void movePlayer(int input);
+void freePlayer(void);
 
 // room.c functions
 Room createRoom(int y, int x, int height, int width, int num_of_monsters);
@@ -124,7 +127,10 @@ void addShopToMap(Room room);
 void enterStore(void);
 void shopping(int input);
 
-
+//upstair.c
+void addStairToMap(Room room);
+void openStairPrompt(void);
+void stairInput(int input);
 
 // externs
 extern Entity* player;
@@ -134,6 +140,7 @@ extern StoreProducts *storeProducts;
 extern bool on_battle;
 extern bool check_backpack;
 extern bool on_store;
+extern bool on_stairs;
 extern char message[3][MESSAGE_LEN];
 
 #endif
