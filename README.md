@@ -1,12 +1,12 @@
 # Terminal Roguelike
 
-用 C 和 PDCurses 寫的終端機回合制 Roguelike。隨機生成地城，探索、戰鬥、收集物品，一層一層往下。
+用 C 寫的終端機回合制 Roguelike。隨機生成地城，探索、戰鬥、收集物品，一層一層往下。
 
 ## 功能
 
 - 隨機生成的房間與走廊
 - 視野系統（只看得到視線內的格子，走過的地方會留下記憶）
-- 回合制戰鬥：物理攻擊、魔法攻擊、防禦
+- 回合制戰鬥：物理攻擊、魔法攻擊、防禦、使用物品、逃跑
 - 背包與商店
 - 樓梯換層
 
@@ -17,8 +17,11 @@
 | 按鍵 | 動作 |
 |---|---|
 | `w` `a` `s` `d` | 上、左、下、右移動 |
+| `b` | 打開背包 |
+| `q` | 離開遊戲 |
 | 走到怪物（`M`） | 進入戰鬥 |
-| 走到樓梯 | 出現確認選單 |
+| 走到商店（`$`） | 進入商店 |
+| 走到樓梯 (`<`) | 出現確認選單 |
 
 **戰鬥**
 
@@ -27,8 +30,26 @@
 | `1` | 物理攻擊 |
 | `2` | 魔法攻擊（消耗 MP） |
 | `3` | 防禦（提高防禦力，持續到對方行動結束） |
+| `4` | 使用背包內的物品 |
+| `5` | 逃跑 |
 
 按錯鍵不會消耗回合。
+
+**背包確認**
+
+| 按鍵 | 動作 |
+|---|---|
+| `1` | 使用回血藥水 |
+| `2` | 使用回魔藥水 |
+| `3` | 離開 |
+
+**商店確認**
+
+| 按鍵 | 動作 |
+|---|---|
+| `1` | 購買回血藥水 |
+| `2` | 購買回魔藥水 |
+| `3` | 離開 |
 
 **樓梯確認**
 
@@ -47,43 +68,54 @@
 | `#` | 牆 |
 | `.` | 地板 |
 | `M` | 怪物 |
+| `$` | 商店 |
 | `<` | 樓梯 |
 
 ## 編譯
 
-### 環境
+### 需求
 
 - Windows
-- [MSYS2](https://www.msys2.org)（UCRT64）
-- 套件：`mingw-w64-ucrt-x86_64-gcc`、`mingw-w64-ucrt-x86_64-pdcurses`
+- [MSYS2](https://www.msys2.org)，安裝在預設路徑 `C:\msys64`
+- 在 MSYS2 UCRT64 終端機安裝套件：
 
-安裝套件（在 MSYS2 UCRT64 終端機）：
+  ```
+  pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-pdcurses
+  ```
 
-```
-pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-pdcurses
-```
+- 把 `C:\msys64\ucrt64\bin` 加入系統 PATH，重開 PowerShell 後確認：
 
-把 `C:\msys64\ucrt64\bin` 加入系統 PATH，並設定環境變數讓編譯器找得到 PDCurses 的標頭檔：
+  ```
+  gcc --version
+  ```
 
-```
-setx CPATH "C:\msys64\ucrt64\include\pdcurses"
-```
+測試環境：PDCurses 4.5.4
 
-設定後重開 PowerShell。
+### 編譯（PowerShell）
 
-### 編譯指令
-
-在專案根目錄的 PowerShell 執行：
+在專案根目錄執行：
 
 ```
-gcc (Get-ChildItem src\*.c).FullName -I.\include\ -o main.exe -lpdcurses
+gcc (Get-ChildItem src\*.c).FullName -I.\include\ -IC:/msys64/ucrt64/include/pdcurses -o main.exe -lpdcurses
 ```
 
-執行：
+| 選項 | 作用 |
+|---|---|
+| `-I.\include\` | 專案自己的標頭檔（`rogue.h`） |
+| `-IC:/msys64/ucrt64/include/pdcurses` | PDCurses 的 `curses.h` |
+| `-lpdcurses` | 連結 PDCurses |
+
+`PDC_WIDE` 與 `PDC_FORCE_UTF8` 已寫在 `rogue.h`，不需要另外加 `-D`。
+指令中的 `Get-ChildItem` 是 PowerShell 語法，cmd 不能用。
+
+### 執行
 
 ```
 .\main.exe
 ```
+
+`main.exe` 需要和 `libpdcurses.dll` 放在同一個資料夾。
+DLL 位置：`C:\msys64\ucrt64\bin\libpdcurses.dll`
 
 ### 說明
 
