@@ -9,6 +9,7 @@
 #include <math.h>
 #include <string.h>
 #include <stdarg.h>
+#include <stdbool.h>
 
 #define MAP_HEIGHT 25
 #define MAP_WIDTH 100

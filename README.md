@@ -110,12 +110,23 @@ gcc (Get-ChildItem src\*.c).FullName -I.\include\ -IC:/msys64/ucrt64/include/pdc
 
 ### 執行
 
+在 PowerShell 專案根目錄執行：
+
 ```
 .\main.exe
 ```
 
-`main.exe` 需要和 `libpdcurses.dll` 放在同一個資料夾。
-DLL 位置：`C:\msys64\ucrt64\bin\libpdcurses.dll`
+**注意事項：**
+
+本專案使用 PDCurses 動態連結函式庫。執行時需要能找到 `libpdcurses.dll`。
+
+使用 MSYS2 UCRT64 預設安裝路徑時，DLL 位於：
+
+```
+C:\msys64\ucrt64\bin\libpdcurses.dll
+```
+
+若已將 `C:\msys64\ucrt64\bin` 加入 Windows PATH，通常不需要另外複製 DLL 至專案資料夾。
 
 ### 說明
 
@@ -151,11 +162,6 @@ DLL 位置：`C:\msys64\ucrt64\bin\libpdcurses.dll`
 ## 已知問題與待辦
 
 - [ ] 怪物目前以地圖字元 `M` 判斷，沒有獨立的怪物資料
-- [ ] 地圖邊界檢查不完整
-- [ ] 統一命名風格
 - [ ] 存檔功能
 - [ ] 更多怪物種類與物品
 
-## 授權
-
-`TODO`
